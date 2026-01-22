@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      {{ isEditMode ? 'Edit Category' : 'Create Category' }}
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <div class="mb-3">
+          <label>Name</label>
+          <input class="form-control" formControlName="name">
+        </div>
+
+        <div class="mb-3">
+          <label>Description</label>
+          <textarea class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" formControlName="isActive">
+          <label class="form-check-label">Active</label>
+        </div>
+
+        <button class="btn btn-success" type="submit">
+          {{ isEditMode ? 'Update' : 'Save' }}
+        </button>
+        <a class="btn btn-secondary ms-2" routerLink="/categories">Cancel</a>
+
+      </form>
+    </div>
+  </div>
+</div>
