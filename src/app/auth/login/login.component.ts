@@ -9,12 +9,17 @@ import { AuthService } from 'src/app/core/services/auth.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
+
+
   loading = false;
   error = '';
+  submitted = false;
+  showPassword = false;
 
   loginForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required]
+    password: ['Angular#2025', Validators.required],
+    rememberMe: [false]
   });
 
   constructor(
@@ -23,17 +28,41 @@ export class LoginComponent {
     private router: Router
   ) {}
 
-  submit() {
-    debugger
-    // if (this.loginForm.invalid) return;
+ 
 
-    this.loading = true;
+submit() {
+  this.submitted = true;
 
-    // TEMP (JWT later)
-    setTimeout(() => {
-      this.authService.login('login');
+  if (this.loginForm.invalid) return;
+
+  this.loading = true;
+  this.error = '';
+
+  const payload = this.loginForm.value;
+  console.log(payload);
+
+  this.authService.login(payload).subscribe({
+    next: (res) => {
+      this.authService.saveSession(res, payload.rememberMe!);
+      this.router.navigate(['/']);
       this.loading = false;
-      this.router.navigate(['/products']);
-    }, 1000);
-  }
+    },
+    error: (err) => {
+      this.error = err.error || 'Invalid email or password';
+      this.loading = false;
+    }
+  });
+}
+
+get email() {
+  return this.loginForm.get('email')!;
+}
+
+get password() {
+  return this.loginForm.get('password')!;
+}
+
+togglePassword() {
+  this.showPassword = !this.showPassword;
+}
 }

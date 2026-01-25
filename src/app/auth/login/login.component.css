@@ -31,3 +31,59 @@
   text-align: center;
   margin-top: 12px;
 }
+/* ERROR TEXT */
+.field-error {
+  color: #dc2626; /* red */
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* INPUT NORMAL */
+.auth-container input {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  outline: none;
+}
+
+/* INPUT ERROR */
+.auth-container input.invalid {
+  border: 1px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+/* REMEMBER */
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* API ERROR */
+.error {
+  color: #dc2626;
+  text-align: center;
+  margin-top: 10px;
+}
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 16px;
+  user-select: none;
+}

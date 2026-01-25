@@ -10,7 +10,13 @@
       <tr>
         <th>#</th>
         <th>Name</th>
-        <th>Price</th>
+        <th>Description</th>
+        <th>Price/kg</th>
+        <th>Discount Price/kg</th>
+        <th>Stock Quantity(kg)</th>
+        <th>SKU</th>
+        <th>Image</th>
+        <th>Stock</th>
         <th>Status</th>
         <th width="180">Actions</th>
       </tr>
@@ -20,8 +26,18 @@
       <tr *ngFor="let item of products; index as i">
         <td>{{ i + 1 }}</td>
         <td>{{ item.name }}</td>
+        <td>{{ item.description }}</td>
         <td>₹ {{ item.price }}</td>
+        <td>₹ {{ item.discountPrice }}</td>
+        <td> {{ item.stockQuantity }}</td>
+        <td> {{ item.sku }}</td>
+        <td> {{ item.imageUrl }}</td>
         <td>
+          <span class="badge" [ngClass]="item.isInStock ? 'bg-success' : 'bg-danger'">
+            {{ item.isInStock ? 'Yes' : 'No' }}
+          </span>
+        </td>
+         <td>
           <span class="badge" [ngClass]="item.isActive ? 'bg-success' : 'bg-secondary'">
             {{ item.isActive ? 'Active' : 'Inactive' }}
           </span>

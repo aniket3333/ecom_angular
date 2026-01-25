@@ -3,9 +3,10 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h4>User Management</h4>
-    <button class="btn btn-primary" routerLink="/users/create">
+    <button *ngIf="hasPermission('USER_CREATE')" class="btn btn-primary" routerLink="/users/create">
       + Add User
     </button>
+    
   </div>
 
   <!-- Search -->
@@ -27,8 +28,9 @@
           <th>#</th>
           <th>Name</th>
           <th>Email</th>
+          <th>Role</th>
           <th>Status</th>
-          <th width="160">Actions</th>
+          <th *ngIf="hasPermission('USER_DELETE') || hasPermission('USER_UPDATE')">Actions</th>
         </tr>
       </thead>
 
@@ -37,6 +39,7 @@
           <td>{{ i + 1 }}</td>
           <td>{{ user.name }}</td>
           <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
           <td>
             <span
               class="badge"
@@ -45,13 +48,13 @@
             </span>
           </td>
           <td>
-            <button
+            <button *ngIf="hasPermission('USER_UPDATE')"
               class="btn btn-sm btn-warning me-2"
               [routerLink]="['/users/edit', user.id]">
               Edit
             </button>
 
-            <button
+            <button *ngIf="hasPermission('USER_DELETE')"
               class="btn btn-sm btn-danger" (click)="deleteUser(user.id)">
               Delete
             </button>

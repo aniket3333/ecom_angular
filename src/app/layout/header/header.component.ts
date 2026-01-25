@@ -17,4 +17,8 @@ export class HeaderComponent {
     this.authService.logout();
     this.router.navigate(['/login']);
   }
+
+  hasPermission(data:string){
+    return this.authService.hasPermission(data);
+  }
 }

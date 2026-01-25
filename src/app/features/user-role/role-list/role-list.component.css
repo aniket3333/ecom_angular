@@ -1,0 +1,17 @@
+.role-page {
+  min-height: calc(100vh - 100px);
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.badge {
+  padding: 5px 12px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+
+.btn-sm {
+  min-width: 70px;
+}

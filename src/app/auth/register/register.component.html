@@ -2,11 +2,71 @@
   <h2>Register</h2>
 
   <form [formGroup]="registerForm" (ngSubmit)="submit()">
-    <input type="text" placeholder="Name" formControlName="name" />
-    <input type="email" placeholder="Email" formControlName="email" />
-    <input type="password" placeholder="Password" formControlName="password" />
 
-    <button type="submit">Register</button>
+    <!-- NAME -->
+    <input
+      type="text"
+      placeholder="Name"
+      formControlName="name"
+      [class.invalid]="name.invalid && submitted"
+    />
+    <div class="field-error" *ngIf="name.invalid && submitted">
+      Name is required
+    </div>
+
+    <!-- EMAIL -->
+    <input
+      type="email"
+      placeholder="Email"
+      formControlName="email"
+      [class.invalid]="email.invalid && submitted"
+    />
+    <div class="field-error" *ngIf="email.invalid && submitted">
+      Enter a valid email
+    </div>
+
+    <!-- PASSWORD WITH EYE -->
+    <div class="password-wrapper">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        formControlName="password"
+        [class.invalid]="password.invalid && submitted"
+      />
+
+      <i class="eye" (click)="togglePassword()">
+        {{ showPassword ? '👁️‍🗨️' : '👁️' }}
+      </i>
+    </div>
+
+    <div class="field-error" *ngIf="password.invalid && submitted">
+      Password is required (min 6 chars)
+    </div>
+
+    <!-- ROLE -->
+    <div class="mb-3">
+  <label>Role</label>
+  <select class="form-select" formControlName="roleId"
+          [class.is-invalid]="roleId.invalid && submitted">
+    <option value="">Select Role</option>
+    <option *ngFor="let role of roles" [value]="role.id">
+      {{ role.role }}
+    </option>
+  </select>
+  <div class="invalid-feedback" *ngIf="roleId.invalid && submitted">
+    Role is required
+  </div>
+</div>
+    
+
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Registering...' : 'Register' }}
+    </button>
+
+    <div class="error" *ngIf="error">
+      {{ error }}
+    </div>
+
   </form>
 
   <p class="link">

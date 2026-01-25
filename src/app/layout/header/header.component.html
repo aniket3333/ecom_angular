@@ -4,11 +4,13 @@
   </div>
 
   <nav class="nav">
-    <a routerLink="/users" routerLinkActive="active">User</a>
-    <a routerLink="/category" routerLinkActive="active">Category</a>
-    <a routerLink="/products" routerLinkActive="active">Product</a>
-    <a routerLink="/cart" routerLinkActive="active">Cart</a>
-    <a routerLink="/orders" routerLinkActive="active">Order</a>
+    <a routerLink="/roles" routerLinkActive="active" *ngIf="hasPermission('ROLE_READ')">Role</a>
+    <a routerLink="/permissions" routerLinkActive="active" *ngIf="hasPermission('PERMISSION_READ')">Permission</a>
+    <a routerLink="/users" routerLinkActive="active" *ngIf="hasPermission('USER_READ')">User</a>
+    <a routerLink="/category" routerLinkActive="active" *ngIf="hasPermission('CATEGORY_READ')">Category</a>
+    <a routerLink="/products" routerLinkActive="active" *ngIf="hasPermission('PRODUCT_READ')">Product</a>
+    <a routerLink="/cart" routerLinkActive="active" *ngIf="hasPermission('CART_READ')">Cart</a>
+    <a routerLink="/orders" routerLinkActive="active" *ngIf="hasPermission('ORDER_READ')">Order</a>
   </nav>
 
   <button class="logout-btn" (click)="logout()">Logout</button>

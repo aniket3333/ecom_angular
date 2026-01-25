@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { User } from 'src/app/shared/models/user.model';
 import { UserService } from '../user.service';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/core/services/auth.service';
 
 @Component({
   selector: 'app-user-list',
@@ -13,7 +14,8 @@ export class UserListComponent {
 
   constructor(
     private userService: UserService,
-    private router: Router
+    private router: Router,
+    private auth:AuthService
   ) {}
 
   ngOnInit(): void {
@@ -40,5 +42,8 @@ export class UserListComponent {
       },
       (error)=>{}
     );
+  }
+  hasPermission(data: string) {
+    return this.auth.hasPermission(data);
   }
 }

@@ -2,12 +2,47 @@
   <h2>Login</h2>
 
   <form [formGroup]="loginForm" (ngSubmit)="submit()">
-    <input type="email" placeholder="Email" formControlName="email" />
-    <input type="password" placeholder="Password" formControlName="password" />
+<input type="email" formControlName="email"   placeholder="Email" />
+
+<div class="field-error" *ngIf="loginForm.get('email')?.invalid && submitted">
+  EMAIL ERROR
+</div>
+
+   <div class="password-wrapper">
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    placeholder="Password"
+    formControlName="password"
+    [class.invalid]="password.invalid && submitted"
+  />
+
+  <i
+    class="eye"
+    (click)="togglePassword()"
+    [title]="showPassword ? 'Hide password' : 'Show password'">
+    {{ showPassword ? '👁️‍🗨️' : '👁️' }}
+  </i>
+</div>
+
+<div class="field-error" *ngIf="password.invalid && submitted">
+  Password is required
+</div>
+
+
+    <!-- REMEMBER ME -->
+    <label class="remember">
+      <input type="checkbox" formControlName="rememberMe" />
+      Remember me
+    </label>
 
     <button type="submit" [disabled]="loading">
       {{ loading ? 'Logging in...' : 'Login' }}
     </button>
+
+    <!-- API ERROR -->
+    <div class="error" *ngIf="error">
+      {{ error }}
+    </div>
   </form>
 
   <p class="link">

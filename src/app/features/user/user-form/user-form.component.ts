@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from '../user.service';
+import { RoleService } from '../../user-role/user-role.service';
 
 @Component({
   selector: 'app-user-form',
@@ -12,9 +13,12 @@ export class UserFormComponent {
 
   isEditMode = false;
   userId!: number;
+  roles: any[] = [];
+
 
   userForm = this.fb.group({
     name: ['', Validators.required],
+    roleId: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     password: [''],
     isActive: [true]
@@ -24,11 +28,12 @@ export class UserFormComponent {
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private userService:UserService
+    private userService:UserService,
+    private roleService:RoleService
   ) {}
 
   ngOnInit(): void {
-
+this.loadRoles();
     this.userId = Number(this.route.snapshot.paramMap.get('id'));
 
     if (this.userId) {
@@ -80,4 +85,9 @@ export class UserFormComponent {
   naviGateToList(){
     this.router.navigate(['/users']);
   }
+  loadRoles() {
+  this.roleService.getRoleDropdown().subscribe((res: any[]) => {
+    this.roles = res;
+  });
+}
 }

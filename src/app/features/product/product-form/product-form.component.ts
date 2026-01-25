@@ -19,7 +19,11 @@ export class ProductFormComponent {
   form = this.fb.group({
     name: ['', Validators.required],
     description: [''],
+    sku: [''],
+    imageUrl: [''],
     price: [0, Validators.required],
+    discountPrice: [0, Validators.required],
+    stockQuantity: [0, Validators.required],
     categoryId: [null, Validators.required],
     isActive: [true]
   });
@@ -44,7 +48,7 @@ export class ProductFormComponent {
   }
 
   loadCategories() {
-    this.categoryService.getAll().subscribe(res => {
+    this.categoryService.getCategoryDropdown().subscribe(res => {
       this.categories = res;
     });
   }

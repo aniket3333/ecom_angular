@@ -2,6 +2,9 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './core/guards/auth.guard';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
+import { LoginComponent } from './auth/login/login.component';
+import { UnauthorizedComponent } from './auth/unauthorized/unauthorized.component';
+import { HomeComponent } from './auth/home/home.component';
 
 const routes: Routes = [
   {
@@ -10,11 +13,28 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     children: [
       {
+        path: '',
+        component:HomeComponent
+      },
+      {
+        path: 'roles',
+        loadChildren: () =>
+          import('./features/user-role/user-role.module')
+            .then(m => m.UserRoleModule)
+      },
+      {
         path: 'users',
         loadChildren: () =>
           import('./features/user/user.module')
             .then(m => m.UserModule)
       },
+      {
+        path: 'permissions',
+        loadChildren: () =>
+          import('./features/permission/permission.module')
+            .then(m => m.PermissionModule)
+      },
+
       {
         path: 'category',
         loadChildren: () =>
@@ -46,6 +66,10 @@ const routes: Routes = [
     loadChildren: () =>
       import('./auth/auth.module')
         .then(m => m.AuthModule)
+  },
+   {
+    path: 'unauthorized',
+    component:UnauthorizedComponent
   },
   { path: '**', redirectTo: 'login' }
 ];

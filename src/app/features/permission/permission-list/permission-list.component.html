@@ -1,0 +1,45 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between mb-3">
+    <h4>Permissions</h4>
+    <button class="btn btn-primary" routerLink="/permissions/create">
+      + Add Permission
+    </button>
+  </div>
+
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Code</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th width="150">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of permissions; index as i">
+        <td>{{ i + 1 }}</td>
+        <td><strong>{{ p.code }}</strong></td>
+        <td>{{ p.description }}</td>
+        <td>
+          <span class="badge" [ngClass]="p.isActive ? 'bg-success' : 'bg-secondary'">
+            {{ p.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2"
+                  [routerLink]="['/permissions/edit', p.id]">
+            Edit
+          </button>
+          <button class="btn btn-sm btn-danger"
+                  (click)="delete(p.id)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

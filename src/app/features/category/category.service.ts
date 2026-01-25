@@ -13,6 +13,9 @@ export class CategoryService {
   getAll() {
     return this.http.get<Category[]>(this.baseUrl);
   }
+  getCategoryDropdown() {
+    return this.http.get<Category[]>(`${this.baseUrl}/dropdown`);
+  }
 
   getById(id: number) {
     return this.http.get<Category>(`${this.baseUrl}/${id}`);

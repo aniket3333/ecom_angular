@@ -1,0 +1,36 @@
+.role-page {
+  min-height: calc(100vh - 120px);
+}
+
+.page-header h4 {
+  font-weight: 600;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.status-badge {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 20px;
+}
+
+.status-badge.active {
+  background-color: #198754;
+  color: #fff;
+}
+
+.status-badge.inactive {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.card {
+  border-radius: 8px;
+}
+
+.btn-outline-warning,
+.btn-outline-danger {
+  min-width: 70px;
+}

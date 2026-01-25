@@ -1,8 +1,8 @@
 .auth-container {
-  max-width: 360px;
+  max-width: 380px;
   margin: 80px auto;
   padding: 30px;
-  background: #fff;
+  /* background: #fff; */
   border-radius: 6px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
@@ -12,19 +12,57 @@
   margin-bottom: 20px;
 }
 
-.auth-container input {
+.auth-container input,
+.auth-container select {
   width: 100%;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
 }
 
-.auth-container button {
+.auth-container input.invalid,
+.auth-container select.invalid {
+  border-color: #dc2626;
+  /* background: #fef2f2; */
+}
+
+button {
   width: 100%;
   padding: 10px;
   background: #2563eb;
-  color: #fff;
+  /* color: #fff; */
   border: none;
   cursor: pointer;
+}
+
+.field-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.error {
+  color: #dc2626;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 40px;
+}
+
+.eye {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  user-select: none;
 }
 
 .link {

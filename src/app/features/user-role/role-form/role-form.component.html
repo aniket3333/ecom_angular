@@ -1,0 +1,33 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between">
+  <h4>{{ roleId ? 'Edit Role' : 'Create Role' }}</h4>
+      <button class="btn btn-secondary ms-2" type="button" routerLink="/roles">Cancel</button>
+
+    </div>
+
+
+  <form [formGroup]="roleForm" (ngSubmit)="submit()" class="card p-4 shadow-sm mt-3">
+
+    <div class="mb-3">
+      <label>Role Name</label>
+      <input type="text" class="form-control" formControlName="role" />
+      <small class="text-danger" *ngIf="roleForm.get('role')?.invalid && roleForm.get('role')?.touched">
+        Role name is required
+      </small>
+    </div>
+
+    <div class="form-check mb-3">
+      <input type="checkbox" class="form-check-input" formControlName="isActive" />
+      <label class="form-check-label">Active</label>
+    </div>
+    
+<div class="row">
+    <div class="col-4">
+        <button class="btn btn-success" type="submit" [disabled]="roleForm.invalid">
+      {{ roleId ? 'Update' : 'Create' }}
+    </button>
+    </div>
+</div>
+    
+  </form>
+</div>
