@@ -1,0 +1,32 @@
+<div class="container mt-4">
+  <h2>📦 My Orders</h2>
+
+  <table class="table table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Order #</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th width="120">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>{{ order.id }}</td>
+        <td>{{ order.createdAt | date:'short' }}</td>
+        <td>₹{{ order.totalAmount }}</td>
+        <td>
+          <span class="badge bg-info">{{ order.status }}</span>
+        </td>
+        <td>
+          <button class="btn btn-primary btn-sm"
+            [routerLink]="['/payment', order.id]">
+            Pay
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

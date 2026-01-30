@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h2>💳 Payment</h2>
+
+  <div class="card mt-4">
+    <div class="card-body">
+
+      <div class="mb-3">
+        <label>Payment Method</label>
+        <select class="form-select" [(ngModel)]="payment.paymentMethod">
+          <option value="UPI">UPI</option>
+          <option value="CARD">Card</option>
+          <option value="COD">Cash On Delivery</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label>Amount</label>
+        <input class="form-control" [value]="payment.amount" disabled />
+      </div>
+
+      <button class="btn btn-success w-100" (click)="pay()">
+        Pay Now
+      </button>
+
+      <div class="alert alert-success mt-3" *ngIf="success">
+        ✅ Payment Successful!
+      </div>
+    </div>
+  </div>
+</div>

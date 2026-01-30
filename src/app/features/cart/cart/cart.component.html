@@ -1,0 +1,49 @@
+<div class="container mt-4" *ngIf="cart">
+  <h2 class="mb-3">🛒 Your Cart</h2>
+
+  <table class="table table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th width="120">Qty</th>
+        <th>Total</th>
+        <th width="100">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of cart.items">
+        <td>{{ item.productName }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>
+       <input
+  type="number"
+  class="form-control"
+  min="1"
+  [value]="item.quantity"
+  #qtyInput
+  (change)="changeQty(item.productId, qtyInput.value)"
+/>
+        </td>
+        <td>₹{{ item.price * item.quantity }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm"
+            (click)="remove(item.productId)">
+            Remove
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="text-end">
+    <h4>Total: ₹{{ getGrandTotal() }}</h4>
+    <button class="btn btn-warning me-2" (click)="clear()">Clear Cart</button>
+    <button class="btn btn-success" routerLink="/payments">Checkout</button>
+  </div>
+</div>
+
+<div class="text-center mt-5" *ngIf="!cart">
+  <h4>Your cart is empty</h4>
+</div>

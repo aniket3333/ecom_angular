@@ -1,0 +1,35 @@
+<div class="tracking-container" *ngIf="!loading">
+  <h2>📦 Order Tracking</h2>
+  <p class="order-id">Order ID: #{{ orderId }}</p>
+
+  <div class="timeline">
+    <div class="step" [class.active]="tracking.status >= 1">
+      <span>✔</span>
+      <p>Order Placed</p>
+    </div>
+
+    <div class="step" [class.active]="tracking.status >= 2">
+      <span>✔</span>
+      <p>Confirmed</p>
+    </div>
+
+    <div class="step" [class.active]="tracking.status >= 3">
+      <span>✔</span>
+      <p>Shipped</p>
+    </div>
+
+    <div class="step" [class.active]="tracking.status >= 4">
+      <span>✔</span>
+      <p>Out for Delivery</p>
+    </div>
+
+    <div class="step" [class.active]="tracking.status >= 5">
+      <span>✔</span>
+      <p>Delivered</p>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="loading">
+  Tracking order...
+</div>

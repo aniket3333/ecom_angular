@@ -58,6 +58,18 @@ const routes: Routes = [
         loadChildren: () =>
           import('./features/orders/orders.module')
             .then(m => m.OrdersModule)
+      },
+      {
+        path: 'payments',
+        loadChildren: () =>
+          import('./features/payment/payment.module')
+            .then(m => m.PaymentModule)
+      },
+      {
+        path: 'tracking',
+        loadChildren: () =>
+          import('./features/tracking/tracking.module')
+            .then(m => m.TrackingModule)
       }
     ]
   },

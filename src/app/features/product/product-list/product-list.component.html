@@ -1,55 +1,70 @@
 <div class="container mt-4">
 
-  <div class="d-flex justify-content-between mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
     <h4>Products</h4>
     <a class="btn btn-primary" routerLink="create">+ Add Product</a>
   </div>
 
-  <table class="table table-bordered table-hover">
-    <thead class="table-dark">
-      <tr>
-        <th>#</th>
-        <th>Name</th>
-        <th>Description</th>
-        <th>Price/kg</th>
-        <th>Discount Price/kg</th>
-        <th>Stock Quantity(kg)</th>
-        <th>SKU</th>
-        <th>Image</th>
-        <th>Stock</th>
-        <th>Status</th>
-        <th width="180">Actions</th>
-      </tr>
-    </thead>
+  <div class="row">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let item of products">
 
-    <tbody>
-      <tr *ngFor="let item of products; index as i">
-        <td>{{ i + 1 }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.description }}</td>
-        <td>₹ {{ item.price }}</td>
-        <td>₹ {{ item.discountPrice }}</td>
-        <td> {{ item.stockQuantity }}</td>
-        <td> {{ item.sku }}</td>
-        <td> {{ item.imageUrl }}</td>
-        <td>
-          <span class="badge" [ngClass]="item.isInStock ? 'bg-success' : 'bg-danger'">
-            {{ item.isInStock ? 'Yes' : 'No' }}
+      <div class="card h-100 product-card">
+
+        <!-- Product Image -->
+        <img
+          [src]="item.imageUrl || 'assets/images/no-image.png'"
+          class="card-img-top product-img"
+          alt="{{ item.name }}" height="150"
+        />
+
+        <div class="card-body d-flex flex-column">
+
+          <!-- Name -->
+          <h6 class="fw-bold">{{ item.name }}</h6>
+
+          <!-- Description -->
+          <p class="text-muted small mb-2">
+            {{ item.description }}
+          </p>
+
+          <!-- Price -->
+          <div class="mb-2">
+            <span class="fw-bold text-success">
+              ₹ {{ item.discountPrice }}
+            </span>
+            <span class="text-muted text-decoration-line-through ms-2">
+              ₹ {{ item.price }}
+            </span>
+            <span class="text-muted small"> /kg</span>
+          </div>
+
+          <!-- Stock -->
+          <span
+            class="badge mb-2"
+            [ngClass]="item.isInStock ? 'bg-success' : 'bg-danger'">
+            {{ item.isInStock ? 'In Stock' : 'Out of Stock' }}
           </span>
-        </td>
-         <td>
-          <span class="badge" [ngClass]="item.isActive ? 'bg-success' : 'bg-secondary'">
-            {{ item.isActive ? 'Active' : 'Inactive' }}
-          </span>
-        </td>
-        <td>
-          <a class="btn btn-sm btn-warning me-2"
-             [routerLink]="['edit', item.id]">Edit</a>
-          <button class="btn btn-sm btn-danger"
-                  (click)="deleteProduct(item.id)">Delete</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+
+          <!-- Action Buttons -->
+          <div class="mt-auto d-flex gap-2">
+            <button
+              class="btn btn-sm btn-primary w-100"
+              [disabled]="!item.isInStock"
+              (click)="addToCart(item)">
+              🛒 Add to Cart
+            </button>
+
+            <a
+              class="btn btn-sm btn-outline-warning"
+              [routerLink]="['edit', item.id]">
+              ✏
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
 
 </div>

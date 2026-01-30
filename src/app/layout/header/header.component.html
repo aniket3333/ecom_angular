@@ -11,6 +11,8 @@
     <a routerLink="/products" routerLinkActive="active" *ngIf="hasPermission('PRODUCT_READ')">Product</a>
     <a routerLink="/cart" routerLinkActive="active" *ngIf="hasPermission('CART_READ')">Cart</a>
     <a routerLink="/orders" routerLinkActive="active" *ngIf="hasPermission('ORDER_READ')">Order</a>
+    <a routerLink="/payments" routerLinkActive="active" *ngIf="hasPermission('ORDER_READ')">Payment</a>
+    <a routerLink="/tracking" routerLinkActive="active" *ngIf="hasPermission('ORDER_READ')">Tracking</a>
   </nav>
 
   <button class="logout-btn" (click)="logout()">Logout</button>
